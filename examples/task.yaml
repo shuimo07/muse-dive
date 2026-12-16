@@ -1,0 +1,8 @@
+goal: Open the search box and type muse dive
+max_steps: 5
+confirm_risky: false
+screen:
+  width: 1920
+  height: 1080
+planner:
+  model: your-model-name
