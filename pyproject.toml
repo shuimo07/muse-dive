@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muse-dive"
+version = "0.1.0"
+description = "Loop-native computer-use agent: task files, dry-run by default, risk gate, audit log, any model"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+muse-dive = "muse_dive.cli:main"
+
+[tool.setuptools]
+packages = ["muse_dive"]
