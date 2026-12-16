@@ -1,0 +1,1 @@
+{"steps":[[{"reason":"focus the search box","type":"click","x":500,"y":120},{"reason":"type the query","text":"muse dive","type":"type"}],[{"reason":"query typed, stopping before submit","type":"done"}]]}
