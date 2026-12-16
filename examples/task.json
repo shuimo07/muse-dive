@@ -1,0 +1,1 @@
+{"confirm_risky":false,"goal":"Open the search box, type 'muse dive', and stop before submitting","max_steps":5,"planner":{"base_url":"https://api.openai.com/v1","model":"your-model-name"},"screen":{"height":1080,"width":1920}}
