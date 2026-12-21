@@ -42,6 +42,9 @@ python3 -m muse_dive run examples/task.json --execute
 ```
 
 Install as a command: `pip install .` then `muse-dive run task.json --dry-run`.
+On a clean Ubuntu image pip/venv may be missing first:
+`sudo apt install python3-pip python3-venv xdotool`
+(xdotool is only needed for `--execute`; `--dry-run` needs nothing).
 
 ## Task files (the loop-native part)
 
@@ -122,3 +125,17 @@ audit-log secret redaction, and the CLI dry-run path.
 MIT © 2026 shuimo07. Concept inspired by Skydive and
 [Freefall](https://github.com/walidboulanouar/freefall) (MIT, Walid
 Boulanouar); this codebase is an original implementation.
+
+## Input backends & capture privacy (2026-12-21)
+
+Inspired by [Skypro](https://github.com/tu95/Skypro) (MIT, macOS kernel
+virtual HID + window mirroring), MuseDive now separates *planning* from
+*input source* (`muse_dive/backends.py`):
+
+- `DryRunBackend` — records actions, touches nothing (default).
+- `HidBackend` — operator-configured HID device for apps that ignore
+  synthetic events; refuses to start without an explicit device, never
+  auto-escalates. Use it to make input *work*, not to hide automation
+  from services that prohibit it.
+- `PrivacyMask` — rectangles blanked out before a screenshot reaches a
+  model, so passwords/private windows never leave the machine.
