@@ -165,6 +165,31 @@ class TestCli(unittest.TestCase):
     def test_cli_validate(self):
         self.assertEqual(main(["validate", str(ROOT / "examples" / "task.json")]), 0)
 
+    def test_cli_execute_without_xdotool_fails_cleanly(self):
+        # Clean-desktop regression (Simular Box, 2026-12-17): missing
+        # xdotool must be a clean error + exit 2, not a traceback.
+        from unittest import mock
+        with mock.patch("muse_dive.cli.XdotoolExecutor",
+                        side_effect=RuntimeError("xdotool not found")):
+            code = main(["run", str(ROOT / "examples" / "task.json"),
+                         "--execute",
+                         "--fake-plan", str(ROOT / "examples" / "fake-plan.json")])
+        self.assertEqual(code, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_backends_and_privacy_mask():
+    from muse_dive.backends import PrivacyMask, make_backend
+    b = make_backend("dry-run")
+    b.click(10, 20); b.type_text("hi"); b.key("Return")
+    assert b.actions == [("click", 10, 20, "left"), ("type", "hi"), ("key", "Return")]
+    m = PrivacyMask().add(0, 0, 100, 50)
+    assert m.covers(10, 10) and not m.covers(200, 10)
+    try:
+        make_backend("hid")
+        assert False, "HID without device must refuse"
+    except ValueError:
+        pass
