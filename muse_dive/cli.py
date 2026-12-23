@@ -59,8 +59,12 @@ def main(argv: list[str] | None = None) -> int:
 
     planner = (FakePlanner.from_file(args.fake_plan) if args.fake_plan
                else OpenAICompatiblePlanner(model=task.model, base_url=task.base_url))
-    executor = (XdotoolExecutor(task.screen_width, task.screen_height)
-                if args.execute else DryRunExecutor())
+    try:
+        executor = (XdotoolExecutor(task.screen_width, task.screen_height)
+                    if args.execute else DryRunExecutor())
+    except RuntimeError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     secrets = tuple(v for v in (os.environ.get("MUSE_DIVE_API_KEY"),
                                 os.environ.get("OPENAI_API_KEY")) if v)
     audit = AuditLog(args.log, secrets=secrets)
